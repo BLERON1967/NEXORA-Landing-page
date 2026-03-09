@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA | About Us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #0b0b12, #1f1b2b, #0f0f1f);
+            color: #e8e8f2;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            background: url('https://images.unsplash.com/photo-1526378722484-cc5c5101c1c8?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 20, 0.8);
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            animation: fadeDown 1.2s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #cfcfe6;
+        }
+
+        /* ===== Mission/Vision ===== */
+        .section {
+            padding: 80px 12%;
+        }
+
+        .section h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(28, 24, 48, 0.8);
+            padding: 30px;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #a3a3b2;
+        }
+
+        /* ===== Stats ===== */
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .stat {
+            text-align: center;
+            flex: 1 1 200px;
+        }
+
+        .stat h3 {
+            font-size: 48px;
+            color: #a855f7;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        .stat p {
+            color: #a3a3b2;
+        }
+
+        /* ===== Team ===== */
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            background: rgba(28, 24, 48, 0.8);
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid rgba(168, 85, 247, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+        }
+
+        .team-member img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 2px solid #a855f7;
+        }
+
+        .team-member h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .team-member p {
+            font-size: 14px;
+            color: #a3a3b2;
+        }
+
+        /* Animations */
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>About NEXORA</h1>
+            <p>Shaping the future of brand collaboration. NEXORA empowers companies and creators with seamless
+                connections, smart dashboards, and limitless growth opportunities.</p>
+        </div>
+    </section>
+
+    <!-- Mission / Vision -->
+    <section class="section">
+        <h2>Our Purpose</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>🌍 Our Mission</h3>
+                <p>To redefine the way brands connect, collaborate, and create impact — providing tools that foster
+                    innovation, efficiency, and trust.</p>
+            </div>
+            <div class="card">
+                <h3>🚀 Our Vision</h3>
+                <p>To be the world’s most trusted hub for brand collaborations, where creativity meets technology to
+                    drive global change.</p>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat">
+                <h3>500+</h3>
+                <p>Global Partnerships</p>
+            </div>
+            <div class="stat">
+                <h3>50K+</h3>
+                <p>Active Users</p>
+            </div>
+            <div class="stat">
+                <h3>120%</h3>
+                <p>Yearly Growth</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section">
+        <h2>Meet Our Team</h2>
+        <div class="team">
+            <div class="team-member">
+                <img src="https://via.placeholder.com/100" alt="CEO">
+                <h4>Alex Morgan</h4>
+                <p>Founder & CEO</p>
+            </div>
+            <div class="team-member">
+                <img src="https://via.placeholder.com/100" alt="CTO">
+                <h4>Sophia Lee</h4>
+                <p>Chief Technology Officer</p>
+            </div>
+            <div class="team-member">
+                <img src="https://via.placeholder.com/100" alt="Designer">
+                <h4>Michael Chen</h4>
+                <p>Head of Design</p>
+            </div>
+            <div class="team-member">
+                <img src="https://via.placeholder.com/100" alt="Marketing">
+                <h4>Emily Davis</h4>
+                <p>Marketing Lead</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

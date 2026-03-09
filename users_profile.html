@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA | User Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #0b0b12, #1f1b2b, #0f0f1f);
+            color: #e8e8f2;
+            overflow-x: hidden;
+        }
+
+        /* Banner */
+        .profile-banner {
+            height: 280px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            position: relative;
+            border-bottom: 4px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Profile Card */
+        .profile-card {
+            position: relative;
+            max-width: 1000px;
+            margin: -100px auto 40px;
+            background: rgba(28, 24, 48, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .profile-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid #ec4899;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info h1 {
+            font-size: 32px;
+            margin-bottom: 6px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .profile-info p {
+            font-size: 16px;
+            color: #cfcfe6;
+            margin-bottom: 12px;
+        }
+
+        .profile-badges {
+            display: flex;
+            gap: 12px;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 999px;
+            font-size: 13px;
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-follow {
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            color: white;
+        }
+
+        .btn-message {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e8e8f2;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Tabs */
+        .tabs {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .tab {
+            padding: 16px 0;
+            cursor: pointer;
+            font-weight: 500;
+            color: #a3a3b2;
+            transition: color 0.3s;
+        }
+
+        .tab.active {
+            color: #fff;
+            border-bottom: 3px solid #ec4899;
+        }
+
+        /* Content */
+        .tab-content {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .content-card {
+            background: rgba(28, 24, 48, 0.7);
+            padding: 24px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .content-card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+            color: #ec4899;
+        }
+
+        .content-card p {
+            color: #a3a3b2;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .profile-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+            }
+
+            .profile-actions {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Banner -->
+    <div class="profile-banner"></div>
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+        <img src="https://via.placeholder.com/140" alt="User Avatar" class="profile-avatar">
+        <div class="profile-info">
+            <h1>Nexora Team</h1>
+            <p>Team @NEXORA | Brand Connector | Tech Visionary</p>
+            <div class="profile-badges">
+                <span class="badge">⭐ Top Collaborator</span>
+                <span class="badge">🔥 Early Adopter</span>
+                <span class="badge">🌍 Global Partner</span>
+            </div>
+        </div>
+        <div class="profile-actions">
+            <button class="btn btn-follow">Follow</button>
+            <button class="btn btn-message">Message</button>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active" data-tab="overview">Overview</div>
+        <div class="tab" data-tab="projects">Projects</div>
+        <div class="tab" data-tab="collaborations">Collaborations</div>
+        <div class="tab" data-tab="achievements">Achievements</div>
+    </div>
+
+    <!-- Tab Contents -->
+    <div class="tab-content active" id="overview">
+        <div class="content-card">
+            <h3>About Me</h3>
+            <p>Passionate about connecting brands with opportunities. My journey started with a simple idea — to make
+                collaboration seamless. Today, NEXORA empowers creators and businesses worldwide.</p>
+        </div>
+    </div>
+
+    <div class="tab-content" id="projects">
+        <div class="content-card">
+            <h3>Latest Project</h3>
+            <p>“Brand Sync 2.0” — a collaboration initiative connecting over 50 global fashion and sports brands in a
+                unified digital showcase.</p>
+        </div>
+    </div>
+
+    <div class="tab-content" id="collaborations">
+        <div class="content-card">
+            <h3>Collaborations</h3>
+            <p>Worked with Nike, Adidas, Zara, and more to streamline influencer partnerships and creative campaigns.
+            </p>
+        </div>
+    </div>
+
+    <div class="tab-content" id="achievements">
+        <div class="content-card">
+            <h3>Achievements</h3>
+            <p>🏆 Featured in Forbes “Top 100 Innovators” | 🌍 Expanded NEXORA to 30+ countries | 💡 Created AI-driven
+                dashboards for collaboration.</p>
+        </div>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const contents = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const savedProfile = JSON.parse(localStorage.getItem("nexoraProfile"));
+            if (savedProfile) {
+                // Update profile card
+                if (savedProfile.name) document.querySelector(".profile-info h1").textContent = savedProfile.name;
+                if (savedProfile.role) document.querySelector(".profile-info p").textContent = savedProfile.role;
+                if (savedProfile.bio) document.querySelector("#overview p").textContent = savedProfile.bio;
+
+                // Update Projects
+                if (savedProfile.project) {
+                    document.querySelector("#projects .content-card h3").textContent = savedProfile.project;
+                    document.querySelector("#projects .content-card p").textContent = savedProfile.desc || "No description added.";
+                }
+
+                // Update Social Links (optional: add clickable icons)
+                console.log("🔗 LinkedIn:", savedProfile.linkedin);
+                console.log("🔗 Twitter:", savedProfile.twitter);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

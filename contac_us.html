@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA | Contact Us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #0b0b12, #1f1b2b, #0f0f1f);
+            color: #e8e8f2;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 20, 0.8);
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #cfcfe6;
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 12%;
+        }
+
+        .section h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Contact Layout */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        /* Form */
+        .contact-form {
+            background: rgba(28, 24, 48, 0.8);
+            padding: 40px;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #cfcfe6;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: #e8e8f2;
+            font-size: 16px;
+            box-shadow: inset 0 0 6px rgba(168, 85, 247, 0.25);
+        }
+
+        .contact-form textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .contact-form button {
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Info */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .info-box {
+            background: rgba(28, 24, 48, 0.8);
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .info-box h3 {
+            color: #ec4899;
+            margin-bottom: 5px;
+        }
+
+        .info-box p {
+            color: #a3a3b2;
+        }
+
+        /* Responsive */
+        @media(max-width:900px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Contact NEXORA</h1>
+            <p>Let’s collaborate. Have questions, ideas, or want to partner with us? We’d love to hear from you.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <h2>Get in Touch</h2>
+        <div class="contact-container">
+            <!-- Form -->
+            <form class="contact-form">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+
+                <label for="email">Your Email</label>
+                <input type="email" id="email" placeholder="Enter your email">
+
+                <label for="message">Your Message</label>
+                <textarea id="message" placeholder="Write your message..."></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+
+            <!-- Info -->
+            <div class="contact-info">
+                <div class="info-box">
+                    <h3> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-map-pin">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 
+                   9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg> Our HQ</h3>
+                    <p>Innovation District, Lagos, Nigeria</p>
+                </div>
+                <div class="info-box">
+                    <h3> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-mail">
+                            <rect x="2" y="4" width="20" height="16" rx="2" ry="2" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg> Email</h3>
+                    <p>support@nexora.io</p>
+                </div>
+                <div class="info-box">
+                    <h3> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-phone">
+                            <path d="M22 16.92V21a2 2 0 0 1-2.18 2A19.86 
+                   19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h4.09a2 
+                   2 0 0 1 2 1.72c.12.81.3 1.61.54 
+                   2.39a2 2 0 0 1-.45 2.11L10.91 10a16 
+                   16 0 0 0 6.19 6.19l1.78-1.78a2 
+                   2 0 0 1 2.11-.45c.78.24 1.58.42 
+                   2.39.54a2 2 0 0 1 1.72 2.42z" />
+                        </svg> Phone</h3>
+                    <p>+234 800 123 4567</p>
+                </div>
+                <div class="info-box">
+                    <h3> Let’s Collaborate</h3>
+                    <p>Looking for partnerships or media inquiries? We’re open to exploring bold ideas together.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

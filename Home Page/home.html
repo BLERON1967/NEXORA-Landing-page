@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nexora Dashboard - A premium collaboration platform valued at $200,000">
+  <title>Nexora Collaboration Dashboard</title>
+  <style>
+    :root {
+      --bg: #1a1a2e;
+      --bg-elev: #2a2a4e;
+      --text: #ffffff;
+      --muted: #b0b0c5;
+      --accent: #560477;
+      --accent2: #8b5cf6;
+      --card-glow: 0 0 20px rgba(223, 44, 214, 0.3);
+      --ring: rgba(236, 15, 225, 0.432);
+      --border: #3a3a5a;
+      --orb: radial-gradient(closest-side, rgba(206, 23, 212, 0.3), rgba(139, 92, 246, 0.15), transparent 70%);
+      --shadow-1: 0 8px 24px rgba(0, 0, 0, 0.3);
+      --radius: 12px;
+      --maxw: 1280px;
+    }
+
+    .theme-alt {
+      --accent: #06b6d4;
+      --accent2: #84cc16;
+      --card-glow: 0 0 20px rgba(6, 182, 212, 0.3);
+      --orb: radial-gradient(closest-side, rgba(6, 182, 212, 0.3), rgba(132, 204, 22, 0.15), transparent 70%);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Roboto', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        grid-template-columns: 300px 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        grid-template-columns: 300px 1fr 340px;
+      }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: color-mix(in oklab, var(--bg), transparent 15%);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      padding: 0.75rem 1.5rem;
+    }
+
+    .header-content {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: color-mix(in oklab, var(--accent), transparent 80%);
+      border-radius: 0.5rem;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--card-glow);
+    }
+
+    .search-bar {
+      flex: 1;
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--bg-elev);
+      margin-left: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .search-bar {
+        display: flex;
+      }
+    }
+
+    .search-bar input {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      width: 100%;
+      padding: 0.5rem;
+      outline: none;
+      font-size: 0.9375rem;
+    }
+
+    nav {
+      margin-left: auto;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      nav {
+        display: flex;
+      }
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background: color-mix(in oklab, var(--accent), transparent 85%);
+      box-shadow: var(--card-glow);
+    }
+
+    .nav-btn:hover {
+      background: color-mix(in oklab, var(--accent), transparent 90%);
+      transform: translateY(-1px);
+    }
+
+    .avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-fallback {
+      display: grid;
+      place-items: center;
+      background: var(--bg-elev);
+      color: var(--text);
+      width: 100%;
+      height: 100%;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .sidebar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .sidebar {
+        display: block;
+      }
+    }
+
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .profile-card .banner {
+      height: 6rem;
+      background: linear-gradient(135deg, var(--accent) 0%, transparent 100%);
+    }
+
+    .profile-card .avatar {
+      width: 4.5rem;
+      height: 4.5rem;
+      border: 4px solid var(--bg-elev);
+      margin-top: -2.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .profile-stats {
+      display: flex;
+      /* grid-template-columns: repeat(30, 1fr); */
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      margin-top: 0.75rem;
+      justify-content: space-around;
+      width: 14rem;
+    }
+
+    .profile-stats div p:first-child {
+      opacity: 0.7;
+      font-size: 0.75rem;
+    }
+
+    .profile-stats div p:last-child {
+      font-weight: 600;
+    }
+
+    .btn {
+      padding: 0.625rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: color-mix(in oklab, var(--accent), transparent 85%);
+      color: var(--text);
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: color-mix(in oklab, var(--accent), transparent 75%);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: color-mix(in oklab, var(--bg-elev), transparent 90%);
+    }
+
+    .shortcut {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: color-mix(in oklab, var(--bg-elev), transparent 0%);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .shortcut:hover {
+      transform: translateX(3px);
+      background: color-mix(in oklab, var(--accent), transparent 95%);
+    }
+
+    .shortcut-icon {
+      width: 2rem;
+      height: 2rem;
+      background: color-mix(in oklab, var(--accent), transparent 85%);
+      border-radius: 0.375rem;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--card-glow);
+    }
+
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem;
+    }
+
+    .composer-btn {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: color-mix(in oklab, var(--bg), transparent 0%);
+      color: var(--text);
+      opacity: 0.85;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      transition: all 0.2s ease;
+    }
+
+    .composer-btn:hover {
+      opacity: 1;
+      background: color-mix(in oklab, var(--bg-elev), transparent 90%);
+    }
+
+    .icon-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: color-mix(in oklab, var(--accent), transparent 90%);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .icon-chip span {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .icon-chip span {
+        display: inline;
+      }
+    }
+
+    .tabs {
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+    }
+
+    .tabs-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: transparent;
+    }
+
+    .tabs-trigger {
+      padding: 0.75rem;
+      text-align: center;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .tabs-trigger.active {
+      box-shadow: var(--card-glow);
+      background: color-mix(in oklab, var(--accent), transparent 95%);
+    }
+
+    .tabs-trigger:hover {
+      background: color-mix(in oklab, var(--accent), transparent 95%);
+    }
+
+    .feed {
+      border-top: 1px solid var(--border);
+    }
+
+    .post {
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      background: color-mix(in oklab, var(--bg-elev), transparent 0%);
+      box-shadow: var(--shadow-1);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: start;
+      gap: 1rem;
+    }
+
+    .post-content {
+      margin-top: 0.75rem;
+      font-size: 0.9375rem;
+    }
+
+    .post-tags {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .post-tags span,
+    .post-tags a {
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      font-size: 0.8125rem;
+      background: color-mix(in oklab, var(--accent), transparent 90%);
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .post-tags a {
+      background: color-mix(in oklab, var(--accent2), transparent 88%);
+    }
+
+    .post-tags a:hover {
+      background: color-mix(in oklab, var(--accent2), transparent 80%);
+    }
+
+    .post-stats {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.8125rem;
+      opacity: 0.7;
+    }
+
+    .post-actions {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .post-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.625rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: color-mix(in oklab, var(--bg), transparent 0%);
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .post-action.active {
+      background: color-mix(in oklab, var(--accent), transparent 85%);
+      box-shadow: var(--card-glow);
+    }
+
+    .post-action:hover {
+      opacity: 1;
+      background: color-mix(in oklab, var(--accent), transparent 95%);
+      transform: translateY(-1px);
+    }
+
+    .post-action:not(.active) {
+      opacity: 0.9;
+    }
+
+    .post-action span {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .post-action span {
+        display: inline;
+      }
+    }
+
+    .right-sidebar {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .right-sidebar {
+        display: block;
+      }
+    }
+
+    .trending-item,
+    .suggestion-item {
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+    }
+
+    .trending-item p:first-child {
+      font-weight: 600;
+    }
+
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: color-mix(in oklab, var(--bg), transparent 40%);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-content {
+      position: relative;
+      max-width: 40rem;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+      box-shadow: var(--card-glow);
+      padding: 1.5rem;
+    }
+
+    .modal-content textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: none;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: transparent;
+      color: var(--text);
+      padding: 0.75rem;
+      outline: none;
+      font-size: 0.9375rem;
+    }
+
+    .modal-actions {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .char-counter {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      margin-top: 0.5rem;
+    }
+
+    .orb {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+
+    .orb-top {
+      top: -8rem;
+      left: -8rem;
+      width: 24rem;
+      height: 24rem;
+      background: var(--orb);
+    }
+
+    .orb-bottom {
+      bottom: -8rem;
+      right: -8rem;
+      width: 28rem;
+      height: 28rem;
+      background: var(--orb);
+    }
+
+    input:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    [role="button"],
+    a[role="button"] {
+      cursor: pointer;
+    }
+
+    /* Dropdown Menu */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 0.6rem 1rem;
+      transition: color 0.3s;
+    }
+
+    .dropbtn:hover {
+      color: var(--accent);
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: var(--bg-elev);
+      min-width: 180px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      border-radius: 0.8rem;
+      overflow: hidden;
+      z-index: 100;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .dropdown-content a {
+      color: var(--text);
+      padding: 0.8rem 1rem;
+      text-decoration: none;
+      display: block;
+      transition: background 0.3s;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .dropdown.show .dropdown-content {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="orbs">
+    <div class="orb orb-top"></div>
+    <div class="orb orb-bottom"></div>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+          </svg>
+        </div>
+        <span>Nexora</span>
+      </div>
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="text" placeholder="Search brands, rooms, people..." aria-label="Search">
+      </div>
+      <nav class="navbar">
+        <div class="logo">Nexora</div>
+        <div class="nav-links">
+          <div class="dropdown">
+            <button class="dropbtn">Network ⮟</button>
+            <div class="dropdown-content">
+              <a href="#">People</a>
+              <a href="#">Companies</a>
+              <a href="#">Rooms</a>
+              <a href="#">Events</a>
+            </div>
+          </div>
+
+          <div class="dropdown">
+            <button class="dropbtn">Messages ⮟</button>
+            <div class="dropdown-content">
+              <a href="#">Inbox</a>
+              <a href="#">Drafts</a>
+              <a href="#">Requests</a>
+            </div>
+          </div>
+
+          <div class="dropdown">
+            <button class="dropbtn">Alerts ⮟</button>
+            <div class="dropdown-content">
+              <a href="#">Mentions</a>
+              <a href="#">Room Invites</a>
+              <a href="#">Updates</a>
+            </div>
+          </div>
+
+          <div class="dropdown">
+            <button class="dropbtn">Profile ⮟</button>
+            <div class="dropdown-content">
+              <a href="#">My Profile</a>
+              <a href="#">Settings</a>
+              <a href="#">Help</a>
+              <a href="#">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+  </header>
+
+  <main class="container" style="padding-top: 6.5rem; padding-bottom: 4.5rem;">
+    <aside class="sidebar">
+      <div class="card profile-card">
+        <div class="banner"></div>
+        <div class="card-content" style="display: flex; flex-direction: column; align-items: center;">
+          <div class="avatar">
+            <img src="./ChatGPT Image Aug 30, 2025, 06_49_07 AM.png" alt="User avatar">
+            <div class="avatar-fallback">OB</div>
+          </div>
+          <div style="text-align: center; margin-top: 0.75rem;">
+            <p style="font-size: 1.125rem; font-weight: 600;">Osaigbovo Bleron</p>
+            <p style="font-size: 0.8125rem; opacity: 0.7;">Lead Developer, Nexora Collaboration OS</p>
+          </div>
+          <div class="profile-stats">
+            <div>
+              <p>Views</p>
+              <p>12.8k</p>
+            </div>
+            <div>
+              <p>Reach</p>
+              <p>1.3M</p>
+            </div>
+            <div>
+              <p>Rooms</p>
+              <p>7</p>
+            </div>
+          </div>
+          <div style="margin-top: 1rem; display: flex; gap: 0.75rem; width: 100%;">
+            <a href="#" class="btn" role="button">Create New Room</a>
+            <a href="#" class="btn btn-outline" role="button">Amplify Post</a>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 1.5rem;">
+        <div class="card-header">
+          <h3 class="card-title">Navigation</h3>
+        </div>
+        <div class="card-content" style="display: grid; gap: 0.75rem;">
+          <a href="#" class="shortcut">
+            <div class="shortcut-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+            </div>
+            <span>Brand Rooms</span>
+          </a>
+          <a href="#" class="shortcut">
+            <div class="shortcut-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10" />
+              </svg>
+            </div>
+            <span>Discover</span>
+          </a>
+          <a href="#" class="shortcut">
+            <div class="shortcut-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <span>Partners</span>
+          </a>
+          <a href="#" class="shortcut">
+            <div class="shortcut-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" />
+                <path d="M8.5 10h3v7" />
+                <path d="M8.5 10L10 3" />
+              </svg>
+            </div>
+            <span>Saved</span>
+          </a>
+          <a href="#" class="shortcut">
+            <div class="shortcut-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </div>
+            <span>Settings</span>
+          </a>
+          <a href="#" class="shortcut">
+            <div class="shortcut-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <path d="M8.5 3v7M1 10h15" />
+              </svg>
+            </div>
+            <span>Sign Out</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="card composer">
+        <div class="avatar">
+          <img
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=facearea&facepad=2&h=100"
+            alt="User avatar">
+          <div class="avatar-fallback">NX</div>
+        </div>
+        <button class="composer-btn" onclick="document.getElementById('compose-modal').classList.add('open')"
+          aria-label="Start a collaboration update">Start a collaboration update...</button>
+        <div style="display: flex; gap: 0.75rem;">
+          <div class="icon-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Image</span>
+          </div>
+          <div class="icon-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <polygon points="14 9 18 12 14 15 14 9" />
+            </svg>
+            <span>Video</span>
+          </div>
+          <div class="icon-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+              <line x1="9" y1="9" x2="9.01" y2="9" />
+              <line x1="15" y1="9" x2="15.01" y2="9" />
+            </svg>
+            <span>Mood</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <div class="tabs">
+          <div class="tabs-list">
+            <button class="tabs-trigger active" aria-selected="true">For You</button>
+            <button class="tabs-trigger">Following</button>
+            <button class="tabs-trigger">Rooms</button>
+          </div>
+        </div>
+        <div class="feed">
+          <div class="post">
+            <div class="post-card">
+              <div class="post-header">
+                <div class="avatar">
+                  <img
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=facearea&facepad=2&h=100"
+                    alt="Nexora Team avatar">
+                  <div class="avatar-fallback">BR</div>
+                </div>
+                <div style="flex: 1;">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                      <p style="font-size: 0.9375rem; font-weight: 600;">Nexora Team <a href="./users_profile.html"
+                          style="color: white;"><span
+                            style="margin-left: 0.25rem; opacity: 0.7; font-weight: normal;">@nexora • 2h</span></a></p>
+                      <p class="post-content">We have launched Brand Rooms, a secure platform for cross-brand
+                        collaboration, asset management, and project timelines. <b>$200,000 worth dashboard</b></p>
+                      <div class="post-tags">
+                        <span>#CollabCulture</span>
+                        <span>#BrandOps</span>
+                        <a href="#" role="button">Learn More</a>
+                      </div>
+                    </div>
+                    <button style="padding: 0.25rem; opacity: 0.7;" aria-label="More options">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="1" />
+                        <circle cx="12" cy="5" r="1" />
+                        <circle cx="12" cy="19" r="1" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="post-stats">
+                    <span>312 Likes</span>
+                    <span>58 Comments</span>
+                    <span>21 Shares</span>
+                  </div>
+                  <div class="post-actions">
+                    <button class="post-action" aria-label="Like post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                          d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+                      </svg>
+                      <span>Like</span>
+                    </button>
+                    <button class="post-action" aria-label="Comment on post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                      <span>Comment</span>
+                    </button>
+                    <button class="post-action" aria-label="Share post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="18" cy="5" r="3" />
+                        <circle cx="6" cy="12" r="3" />
+                        <circle cx="18" cy="19" r="3" />
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                      </svg>
+                      <span>Share</span>
+                    </button>
+                    <button class="post-action" aria-label="Save post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                      </svg>
+                      <span>Save</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="post">
+            <div class="post-card">
+              <div class="post-header">
+                <div class="avatar">
+                  <img
+                    src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=100&auto=format&fit=facearea&facepad=2&h=100"
+                    alt="Aurelia Studio avatar">
+                  <div class="avatar-fallback">BR</div>
+                </div>
+                <div style="flex: 1;">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                      <p style="font-size: 0.9375rem; font-weight: 600;">Aurelia Studio <span
+                          style="margin-left: 0.25rem; opacity: 0.7; font-weight: normal;">@aurelia.studio • 6h</span>
+                      </p>
+                      <p class="post-content">Seeking fashion brands for a collaborative AR try-on campaign scheduled
+                        for this weekend. We provide cutting-edge technology; you provide the apparel. <b>$200,000 worth
+                          dashboard</b></p>
+                      <div class="post-tags">
+                        <span>#AR</span>
+                        <span>#FashionTech</span>
+                        <a href="#" role="button">Submit Pitch</a>
+                      </div>
+                    </div>
+                    <button style="padding: 0.25rem; opacity: 0.7;" aria-label="More options">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="1" />
+                        <circle cx="12" cy="5" r="1" />
+                        <circle cx="12" cy="19" r="1" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="post-stats">
+                    <span>189 Likes</span>
+                    <span>33 Comments</span>
+                    <span>12 Shares</span>
+                  </div>
+                  <div class="post-actions">
+                    <button class="post-action" aria-label="Like post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                          d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+                      </svg>
+                      <span>Like</span>
+                    </button>
+                    <button class="post-action" aria-label="Comment on post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                      <span>Comment</span>
+                    </button>
+                    <button class="post-action" aria-label="Share post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="18" cy="5" r="3" />
+                        <circle cx="6" cy="12" r="3" />
+                        <circle cx="18" cy="19" r="3" />
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                      </svg>
+                      <span>Share</span>
+                    </button>
+                    <button class="post-action" aria-label="Save post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                      </svg>
+                      <span>Save</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="post">
+            <div class="post-card">
+              <div class="post-header">
+                <div class="avatar">
+                  <img
+                    src="https://images.unsplash.com/photo-1541534401786-2077eed87a72?q=80&w=100&auto=format&fit=facearea&facepad=2&h=100"
+                    alt="Kai & Co. avatar">
+                  <div class="avatar-fallback">BR</div>
+                </div>
+                <div style="flex: 1;">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                      <p style="font-size: 0.9375rem; font-weight: 600;">Kai & Co. <span
+                          style="margin-left: 0.25rem; opacity: 0.7; font-weight: normal;">@kaicolabs • 1d</span></p>
+                      <p class="post-content">Case Study: Achieved a 47% increase in co-branded click-through rates
+                        using dynamic landing themes and strategic scarcity tactics. <b>$200,000 worth dashboard</b></p>
+                      <div class="post-tags">
+                        <span>#CaseStudy</span>
+                        <span>#Growth</span>
+                        <a href="#" role="button">Read Case Study</a>
+                      </div>
+                    </div>
+                    <button style="padding: 0.25rem; opacity: 0.7;" aria-label="More options">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="1" />
+                        <circle cx="12" cy="5" r="1" />
+                        <circle cx="12" cy="19" r="1" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="post-stats">
+                    <span>522 Likes</span>
+                    <span>76 Comments</span>
+                    <span>44 Shares</span>
+                  </div>
+                  <div class="post-actions">
+                    <button class="post-action" aria-label="Like post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                          d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+                      </svg>
+                      <span>Like</span>
+                    </button>
+                    <button class="post-action" aria-label="Comment on post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                      <span>Comment</span>
+                    </button>
+                    <button class="post-action" aria-label="Share post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="18" cy="5" r="3" />
+                        <circle cx="6" cy="12" r="3" />
+                        <circle cx="18" cy="19" r="3" />
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                      </svg>
+                      <span>Share</span>
+                    </button>
+                    <button class="post-action" aria-label="Save post">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                      </svg>
+                      <span>Save</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right-sidebar">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Trending Topics</h3>
+        </div>
+        <div class="card-content" style="display: grid; gap: 0.75rem;">
+          <div class="trending-item">
+            <p>Co-Branded Campaigns</p>
+            <p style="font-size: 0.75rem; opacity: 0.7;">3,412 Discussions</p>
+          </div>
+          <div class="trending-item">
+            <p>AR Try-On Experiences</p>
+            <p style="font-size: 0.75rem; opacity: 0.7;">1,290 Discussions</p>
+          </div>
+          <div class="trending-item">
+            <p>Creator-Brand Partnerships</p>
+            <p style="font-size: 0.75rem; opacity: 0.7;">5,004 Discussions</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 1.5rem;">
+        <div class="card-header">
+          <h3 class="card-title">Suggested Collaborations</h3>
+        </div>
+        <div class="card-content" style="display: grid; gap: 1rem;">
+          <div class="suggestion-item">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div class="avatar">
+                <img
+                  src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=100&auto=format&fit=facearea&facepad=2&h=100"
+                  alt="Orbit Athletics avatar">
+                <div class="avatar-fallback">BR</div>
+              </div>
+              <div>
+                <p style="font-size: 0.9375rem; font-weight: 600;">Orbit Athletics</p>
+                <p style="font-size: 0.8125rem; opacity: 0.7;">Performance Wear • 1.2M Reach</p>
+              </div>
+            </div>
+            <a href="#" class="btn" style="padding: 0.5rem 1rem;" role="button">Connect</a>
+          </div>
+          <div class="suggestion-item">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div class="avatar">
+                <img
+                  src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=100&auto=format&fit=facearea&facepad=2&h=100"
+                  alt="Velvet Labs avatar">
+                <div class="avatar-fallback">BR</div>
+              </div>
+              <div>
+                <p style="font-size: 0.9375rem; font-weight: 600;">Velvet Labs</p>
+                <p style="font-size: 0.8125rem; opacity: 0.7;">Beauty Tech • 680k Reach</p>
+              </div>
+            </div>
+            <a href="#" class="btn" style="padding: 0.5rem 1rem;" role="button">Connect</a>
+          </div>
+          <div class="suggestion-item">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div class="avatar">
+                <img
+                  src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=100&auto=format&fit=facearea&facepad=2&h=100"
+                  alt="Cobalt Supply avatar">
+                <div class="avatar-fallback">BR</div>
+              </div>
+              <div>
+                <p style="font-size: 0.9375rem; font-weight: 600;">Cobalt Supply</p>
+                <p style="font-size: 0.8125rem; opacity: 0.7;">D2C Logistics • 420k Reach</p>
+              </div>
+            </div>
+            <a href="#" class="btn" style="padding: 0.5rem 1rem;" role="button">Connect</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="compose-modal" class="modal">
+    <div class="modal-backdrop" onclick="document.getElementById('compose-modal').classList.remove('open')"></div>
+    <div class="modal-content">
+      <div style="display: flex; align-items: flex-start; gap: 1rem;">
+        <div class="avatar">
+          <img
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=facearea&facepad=2&h=100"
+            alt="User avatar">
+          <div class="avatar-fallback">NX</div>
+        </div>
+        <div style="flex: 1;">
+          <textarea placeholder="Share a professional update, request collaboration partners, or upload assets..."
+            maxlength="280" oninput="document.getElementById('char-count').textContent = this.value.length + '/280'"
+            aria-label="Compose update"></textarea>
+          <p id="char-count" class="char-counter">0/280</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <div style="display: flex; gap: 0.75rem;">
+          <div class="icon-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Image</span>
+          </div>
+          <div class="icon-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <polygon points="14 9 18 12 14 15 14 9" />
+            </svg>
+            <span>Video</span>
+          </div>
+          <div class="icon-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+              <line x1="9" y1="9" x2="9.01" y2="9" />
+              <line x1="15" y1="9" x2="15.01" y2="9" />
+            </svg>
+            <span>Mood</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <button class="btn btn-outline" onclick="document.getElementById('compose-modal').classList.remove('open')"
+            aria-label="Cancel post">Cancel</button>
+          <button class="btn" onclick="document.getElementById('compose-modal').classList.remove('open')"
+            aria-label="Submit post">Post</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Dropdown toggles
+      document.querySelectorAll(".dropdown .dropbtn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation(); // prevent closing immediately
+          const parent = btn.parentElement;
+          parent.classList.toggle("show");
+
+          // Close others
+          document.querySelectorAll(".dropdown").forEach(d => {
+            if (d !== parent) d.classList.remove("show");
+          });
+        });
+      });
+
+      // Close dropdown when clicking outside
+      window.addEventListener("click", () => {
+        document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("show"));
+      });
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Handle Like button
+      document.querySelectorAll(".like-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.classList.toggle("active");
+          btn.innerHTML = btn.classList.contains("active") ? "❤️ Liked" : "🤍 Like";
+        });
+      });
+
+      // Handle Comment button
+      document.querySelectorAll(".comment-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const post = btn.closest(".post");
+          let commentBox = post.querySelector(".comment-box");
+          if (!commentBox) {
+            commentBox = document.createElement("div");
+            commentBox.className = "comment-box";
+            commentBox.innerHTML = `
+          <input type="text" placeholder="Write a comment..." />
+          <button class="submit-comment">Post</button>
+          <div class="comments-list"></div>
+        `;
+            post.appendChild(commentBox);
+
+            // Handle comment submission
+            commentBox.querySelector(".submit-comment").addEventListener("click", () => {
+              const input = commentBox.querySelector("input");
+              const list = commentBox.querySelector(".comments-list");
+              if (input.value.trim() !== "") {
+                const newComment = document.createElement("p");
+                newComment.textContent = input.value;
+                list.appendChild(newComment);
+                input.value = "";
+              }
+            });
+          } else {
+            commentBox.classList.toggle("show");
+          }
+        });
+      });
+
+      // Handle Share button
+      document.querySelectorAll(".share-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            alert("🔗 Post link copied to clipboard!");
+          });
+        });
+      });
+    });
+  </script>
+
+  <script>
+    // Basic interactivity for like and save buttons
+    document.querySelectorAll('.post-action').forEach(button => {
+      button.addEventListener('click', () => {
+        button.classList.toggle('active');
+        if (button.textContent.includes('Like')) {
+          const likes = button.closest('.post-actions').previousElementSibling.querySelector('span');
+          const count = parseInt(likes.textContent);
+          likes.textContent = button.classList.contains('active') ? `${count + 1} Likes` : `${count - 1} Likes`;
+        }
+      });
+    });
+
+    // Tab switching
+    document.querySelectorAll('.tabs-trigger').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tabs-trigger').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+</body>
+
+</html>

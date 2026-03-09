@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora — Join the Waiting List</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- Theme & Layout ---------- */
+        .nexora {
+            --bg: #0b0b12;
+            --bg-elev: #141423;
+            --text: #e8e8f2;
+            --muted: #a3a3b2;
+            --accent: #a855f7;
+            --accent2: #ec4899;
+            --card-glow: 0 0 30px rgba(168, 85, 247, .45);
+            --ring: rgba(168, 85, 247, .35);
+            --shadow-1: 0 10px 30px rgba(0, 0, 0, .35);
+            --border: #26263a;
+            --radius: 16px;
+            --maxw: 1200px;
+            min-height: 100vh;
+            background: radial-gradient(1200px 600px at 75% -10%, rgba(168, 85, 247, .18), transparent),
+                radial-gradient(900px 500px at 10% 10%, rgba(236, 72, 153, .10), transparent),
+                var(--bg);
+            color: var(--text);
+            font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+            position: relative;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        .nav {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 24px;
+            padding: 22px 28px;
+            background: linear-gradient(to bottom, rgba(20, 20, 35, .65), rgba(20, 20, 35, .25));
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(5px);
+        }
+
+        .brand {
+            font-weight: 900;
+            letter-spacing: .2px;
+            font-size: 22px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .links {
+            justify-self: center;
+            display: flex;
+            gap: 22px;
+        }
+
+        .links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .links a:hover {
+            color: var(--text);
+        }
+
+        .actions {
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta {
+            border-radius: 999px;
+            padding: 13px 16px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            color: white;
+            box-shadow: 0 6px 20px var(--ring);
+            border: none;
+            margin-top: 10px;
+        }
+
+        .cta.lg {
+            padding: 14px 22px;
+            font-size: 16px;
+        }
+
+        .hero {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 96px 28px 72px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .headline {
+            font-size: clamp(36px, 6.4vw, 68px);
+            line-height: 1.05;
+            margin: 0 0 16px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subhead {
+            margin: 0 auto 28px;
+            max-width: 760px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .section {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 64px 28px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(22px, 3.4vw, 36px);
+            margin: 0 0 76px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 50px;
+        }
+
+        @media(min-width:820px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg, var(--bg-elev), transparent 140%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--card-glow), var(--shadow-1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 40px rgba(168, 85, 247, .6), var(--shadow-1);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            background: linear-gradient(180deg, transparent, rgba(168, 85, 247, .06)), var(--bg);
+            padding: 36px 28px 56px;
+        }
+
+        .footer-grid {
+            max-width: var(--maxw);
+            margin: 0 auto 18px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        @media(min-width:820px) {
+            .footer-grid {
+                grid-template-columns: 1fr auto auto;
+            }
+        }
+
+        .foot-links {
+            display: grid;
+            gap: 10px;
+        }
+
+        .foot-links a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .foot-links a:hover {
+            color: var(--text);
+        }
+
+        .tiny {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .closing {
+            text-align: center;
+            margin-top: 14px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .wfull {
+            width: 45%;
+        }
+
+        .thankYouMessage {
+            display: none;
+            text-align: center;
+            margin-top: 12px;
+            color: #a855f7;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nexora" id="root">
+        <!-- NAVBAR -->
+        <header class="nav">
+            <div class="brand">Nexora</div>
+            <nav class="links">
+                <a href="./about_us.html">About</a>
+                <a href="./features.html">Features</a>
+                <a href="./contac_us.html">Contact</a>
+            </nav>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero reveal">
+            <h1 class="headline">Join the Nexora Waiting List</h1>
+            <p class="subhead">Be the first to access premium brand collaborations. Sign up now and secure your spot on
+                our exclusive platform.</p>
+            <div class="hero-actions">
+                <form class="joinForm"
+                    data-url="https://script.google.com/macros/s/AKfycbxOhqSqEBSGo3C8OYjb9rposVeElRVpfI5_RqInAhJJn7PyIrjrDaGwMCl89J8bRLQg/exec">
+                    <input type="email" name="email" placeholder="Enter your email" required
+                        style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--accent); margin-bottom:10px;background:#141423; color:white;">
+                    <button type="submit" class="cta wfull">Join Waiting List</button>
+                </form>
+                <div class="thankYouMessage">Thank you! Your email has been submitted.</div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section">
+            <h2 class="section-title reveal">About Nexora</h2>
+            <div class="grid">
+                <article class="card reveal">
+                    <h3>How It All Started</h3>
+                    <p>Nexora was founded to connect global brands and creators, making partnerships seamless,
+                        professional, and impactful.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>About the Founder</h3>
+                    <p>Our founder, Jane Doe, envisioned a platform where brands could discover collaboration
+                        opportunities with ease, creativity, and trust.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>What It's Used For</h3>
+                    <p>Nexora is designed to simplify brand collaborations, showcase projects, and connect top-tier
+                        partners efficiently.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="section">
+            <h2 class="section-title reveal">Built for Premium Partnerships</h2>
+            <div class="grid">
+                <article class="card reveal">
+                    <h3>Seamless Connections</h3>
+                    <p>Collaborate effortlessly in one place. Chat privately, share updates, and coordinate projects
+                        with partners.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Global Reach</h3>
+                    <p>Discover and connect with top brands worldwide, unlocking growth opportunities and impactful
+                        partnerships.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Amplify Your Brand</h3>
+                    <p>Showcase your achievements, attract meaningful collaborations, and grow your network effectively.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer id="contact" class="footer">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand">Nexora</div>
+                    <p class="tiny">© <span id="year">2025</span> Nexora. All rights reserved.</p>
+                </div>
+                <nav class="foot-links">
+                    <a href="./about_us.html">About</a>
+                    <a href="./features.html">Features</a>
+                    <a href="./contact_us.html">Contact</a>
+                </nav>
+            </div>
+            <p class="closing">Nexora — Where brands shape the future, together.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Reveal sections on scroll
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // AJAX Form Submission
+        document.querySelectorAll('.joinForm').forEach(form => {
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const url = form.dataset.url;
+                const formData = new FormData(form);
+                fetch(url, { method: 'POST', body: formData })
+                    .then(response => {
+                        form.style.display = 'none';
+                        form.nextElementSibling.style.display = 'block';
+                    })
+                    .catch(err => {
+                        alert('Oops! Something went wrong. Please try again.');
+                        console.error(err);
+                    });
+            });
+        });
+    </script>
+</body>
+
+</html>

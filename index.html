@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora — Premium Landing</title>
+    <meta name="description"
+        content="Nexora — Where brands shape the future, together. Premium landing page demo (vanilla HTML/CSS/JS)">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ----------------------------------------
+           THEME TOKENS (dark / light)
+           ---------------------------------------- */
+        .nexora {
+            --bg: #0b0b12;
+            --bg-elev: #141423;
+            --text: #e8e8f2;
+            --muted: #a3a3b2;
+            --accent: #a855f7;
+            --accent2: #ec4899;
+            --card-glow: 0 0 30px rgba(168, 85, 247, .45);
+            --ring: rgba(168, 85, 247, .35);
+            --shadow-ring: rgba(173, 100, 241, 0.35);
+            --border: #26263a;
+            --orb: radial-gradient(closest-side, rgba(168, 85, 247, .35), rgba(236, 72, 153, .15), transparent 70%);
+            --shadow-1: 0 10px 30px rgba(0, 0, 0, .35);
+            --radius: 16px;
+            --maxw: 1200px;
+        }
+
+        .nexora.light {
+            --bg: #f7f7fb;
+            --bg-elev: #ffffff;
+            --text: #0d0d18;
+            --muted: #58586b;
+            --accent: #7c3aed;
+            --accent2: #c026d3;
+            --card-glow: 0 0 28px rgba(124, 58, 237, .45);
+            --ring: rgba(124, 58, 237, .25);
+            --border: #e8e8f2;
+            --orb: radial-gradient(closest-side, rgba(124, 58, 237, .25), rgba(192, 38, 211, .12), transparent 70%);
+            --shadow-1: 0 10px 30px rgba(12, 12, 20, .08);
+        }
+
+        .nexora {
+            min-height: 100vh;
+            background: radial-gradient(1200px 600px at 75% -10%, rgba(168, 85, 247, .18), transparent), radial-gradient(900px 500px at 10% 10%, rgba(236, 72, 153, .10), transparent), var(--bg);
+            color: var(--text);
+            font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+            position: relative;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        /* Dimming Overlay */
+        .dim-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0);
+            pointer-events: none;
+            z-index: 5;
+            transition: background 0.4s ease;
+        }
+
+        .hero-video:hover~.dim-overlay {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 24px;
+            width: 94.5vw;
+            margin: 0 auto;
+            padding: 22px 28px;
+            backdrop-filter: saturate(140%) blur(8px);
+            background: linear-gradient(to bottom, rgba(20, 20, 35, .65), rgba(20, 20, 35, .25));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .light .nav {
+            background: linear-gradient(to bottom, rgba(255, 255, 255, .7), rgba(255, 255, 255, .35));
+        }
+
+        /* DROPDOWN */
+        .dropdown {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .dropdown-toggle {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .dropdown-toggle:hover {
+            color: var(--text);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 180px;
+            border: 1px solid var(--border);
+            backdrop-filter: saturate(140%) blur(8px);
+            background: linear-gradient(to bottom, rgba(20, 20, 35, .65), rgba(20, 20, 35, .25));
+            border-radius: var(--radius);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+            z-index: 30;
+            padding: 8px 0;
+            margin-top: 20px;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 16px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .dropdown-menu a:hover {
+            color: var(--text);
+            background: var(--ring);
+        }
+
+        .light .dropdown-menu {
+            background: var(--bg-elev);
+            border-color: var(--border);
+        }
+
+        .links {
+            gap: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .dropdown-menu {
+                min-width: 140px;
+                left: -10px;
+            }
+        }
+
+        .brand {
+            font-weight: 900;
+            letter-spacing: .2px;
+            font-size: 22px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border: none;
+        }
+
+        .links {
+            justify-self: center;
+            display: flex;
+            gap: 22px;
+        }
+
+        .links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .links a:hover {
+            color: var(--text);
+        }
+
+        .actions {
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta,
+        .ghost {
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta {
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            color: white;
+            box-shadow: 0 6px 20px var(--ring);
+            border: none;
+        }
+
+        .cta.lg {
+            padding: 14px 22px;
+            font-size: 16px;
+        }
+
+        .ghost,
+        .ghost.wfull {
+            background: transparent;
+            border-color: var(--border);
+            color: var(--text);
+        }
+
+        .ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cta:hover {
+            box-shadow: 0 0 60px var(--ring), var(--shadow-1);
+            transform: translateY(-2px);
+        }
+
+        .toggle {
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-elev);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            box-shadow: var(--shadow-1);
+            transition: all 0.3s ease;
+        }
+
+        .toggle:hover {
+            border-color: var(--accent);
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 96px 28px 72px;
+            text-align: center;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .headline {
+            font-size: clamp(36px, 6.4vw, 68px);
+            line-height: 1.05;
+            margin: 0 0 16px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: hue 10s ease-in-out infinite alternate;
+        }
+
+        .subhead {
+            margin: 0 auto 28px;
+            max-width: 760px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .hero-orb {
+            position: absolute;
+            inset: auto 50% -140px 50%;
+            transform: translate(-50%, 0);
+            width: clamp(280px, 50vw, 760px);
+            height: clamp(280px, 50vw, 760px);
+            background: var(--orb);
+            filter: blur(18px);
+            pointer-events: none;
+            border-radius: 999px;
+            opacity: 0.9;
+            transition: filter 0.4s ease;
+            z-index: 8;
+        }
+
+        .hero-video:hover+.hero-orb {
+            filter: blur(28px);
+            opacity: 1;
+        }
+
+        .hero-video {
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            border-radius: var(--radius);
+            box-shadow: 0 0 40px var(--ring), var(--shadow-1);
+            margin: 0 auto 24px;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+            z-index: 10;
+        }
+
+        .hero-video:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 60px var(--ring), var(--shadow-1);
+            filter: brightness(1.1);
+        }
+
+        /* SECTIONS */
+        .section {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 64px 28px;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(22px, 3.4vw, 36px);
+            margin: 0 0 76px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 50px;
+        }
+
+        @media (min-width: 820px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg, var(--bg-elev), transparent 140%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--card-glow), var(--shadow-1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            z-index: 10;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 40px rgba(168, 85, 247, .6), var(--shadow-1);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .marquee {
+            position: relative;
+            display: flex;
+            overflow: hidden;
+            padding: 24px 0;
+            gap: 24px;
+            cursor: pointer;
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            background: linear-gradient(180deg, var(--bg-elev), transparent 140%);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-1);
+            z-index: 10;
+        }
+
+        .marquee-inner {
+            display: flex;
+            gap: 24px;
+            animation: slide 20s linear infinite;
+            will-change: transform;
+        }
+
+        .marquee:hover .marquee-inner {
+            animation-play-state: paused;
+        }
+
+        .logo-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-elev);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .logo-chip:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px var(--ring);
+            border-color: var(--accent);
+        }
+
+        .logo-chip:nth-child(odd) {
+            animation-duration: 24s;
+        }
+
+        .pricing {
+            align-items: stretch;
+        }
+
+        .price {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .price-head {
+            font-weight: 800;
+            letter-spacing: .3px;
+        }
+
+        .price-amt {
+            font-size: 34px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .price-amt span {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .feat-list {
+            margin: 0;
+            padding: 0 0 6px 18px;
+            color: var(--muted);
+        }
+
+        .featured {
+            outline: 2px solid var(--accent);
+            box-shadow: 0 0 50px rgba(168, 85, 247, .45), var(--shadow-1);
+        }
+
+        .wfull {
+            width: 100%;
+        }
+
+        .cta-strip {
+            max-width: var(--maxw);
+            margin: 18px auto 64px;
+            padding: 28px;
+            border-radius: calc(var(--radius) + 2px);
+            border: 1px solid var(--border);
+            background: linear-gradient(180deg, var(--bg-elev), transparent 140%);
+            box-shadow: var(--card-glow), var(--shadow-1);
+            display: grid;
+            gap: 12px;
+            place-items: center;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* FOOTER */
+        .footer {
+            border-top: 1px solid var(--border);
+            background: linear-gradient(180deg, transparent, rgba(168, 85, 247, .06)), var(--bg);
+            padding: 36px 28px 56px;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            max-width: var(--maxw);
+            margin: 0 auto 18px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        @media (min-width: 820px) {
+            .footer-grid {
+                grid-template-columns: 1fr auto auto;
+            }
+        }
+
+        .foot-links {
+            display: grid;
+            gap: 10px;
+        }
+
+        .foot-links a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .foot-links a:hover {
+            color: var(--text);
+        }
+
+        .foot-cta {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tiny {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .closing {
+            text-align: center;
+            margin-top: 14px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        /* Animations */
+        @keyframes hue {
+            from {
+                filter: hue-rotate(0deg);
+            }
+
+            to {
+                filter: hue-rotate(12deg);
+            }
+        }
+
+        @keyframes slide {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nexora" id="root">
+        <!-- Dimming Overlay -->
+        <div class="dim-overlay"></div>
+
+        <!-- NAVBAR -->
+        <header class="nav">
+            <div class="brand">Nexora</div>
+            <nav class="links">
+                <nav class="links">
+                    <a href="#features">Home</a>
+                    <div class="dropdown">
+                        <a href="./features.html" class="dropdown-toggle">Features</a>
+                    </div>
+                    <div class="dropdown">
+                        <a href="./about_us.html" class="dropdown-toggle">About Us</a>
+                    </div>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </nav>
+            <div class="actions">
+                <a href="./sign_in/login.html"><button class="ghost">Sign in</button></a>
+                <button class="cta" onclick="scrollToId('pricing')">Get Started</button>
+                <button id="themeToggle" class="toggle" aria-label="Toggle theme">☾</button>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero reveal">
+            <h1 class="headline">The Future of Brand Collaborations</h1>
+            <p class="subhead">Nexora is where global brands connect, collaborate, and create impact. We make
+                partnerships seamless, professional, and profitable.</p>
+            <video id="heroVideo" class="hero-video"
+                poster="./Luxury_minimalist_motion_graphic_with_a_dark_background__slow_moving_purple_gradient_light_orbs__and-0.5-flash-image-preview_images_3_2xaIWFEtXslOoPooDy2Ak_Luxury_minimalist_motion_graphic_with_a_dark_background__sl.png"
+                autoplay muted loop>
+                <source src="14385-256955049_small.mp4" type="video/mp4">
+            </video>
+            <div class="hero-actions">
+                <button class="cta lg">Join Nexora</button>
+                <button class="ghost lg">Learn More</button>
+            </div>
+            <div class="hero-orb"></div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="section">
+            <h2 class="section-title reveal">Built for premium partnerships</h2>
+            <div class="grid">
+                <article class="card reveal">
+                    <h3>Seamless Connections</h3>
+                    <p>Collaborate effortlessly in one place. Chat privately, share updates, and coordinate projects
+                        with partners while keeping all communications smooth, professional, and productive.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Global Reach</h3>
+                    <p>Discover and connect with top brands worldwide, lets you find the perfect collaborators,
+                        unlock growth opportunities, and build partnerships that align with your vision and deliver
+                        measurable impact.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>Amplify Your Brand</h3>
+                    <p>Share your latest projects and achievements with top brands, attract meaningful partnerships, and
+                        explore collaborative opportunities. Nexora makes it simple to connect, engage, and grow your
+                        network effectively.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PARTNERS -->
+        <section id="partners" class="section">
+            <h2 class="section-title reveal">Trusted by leading brands</h2>
+            <div id="marqueeInner" class="marquee">
+                <div class="marquee-inner">
+                    <span class="logo-chip">Nike</span>
+                    <span class="logo-chip">Zara</span>
+                    <span class="logo-chip">Gucci</span>
+                    <span class="logo-chip">Adidas</span>
+                    <span class="logo-chip">Louis Vuitton</span>
+                    <!-- Duplicate for seamless looping -->
+                    <span class="logo-chip">Nike</span>
+                    <span class="logo-chip">Zara</span>
+                    <span class="logo-chip">Gucci</span>
+                    <span class="logo-chip">Adidas</span>
+                    <span class="logo-chip">Louis Vuitton</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section id="pricing" class="section">
+            <h2 class="section-title reveal">Simple, scalable pricing</h2>
+            <div class="grid pricing">
+                <article class="card price reveal">
+                    <div class="price-head">Starter</div>
+                    <div class="price-amt">$0<span>/mo</span></div>
+                    <ul class="feat-list">
+                        <li>Limited brand posts (5 per month)</li>
+                        <li>Basic visibility on the feed</li>
+                        <li>1 collaboration per month</li>
+                    </ul>
+                    <button class="cta wfull" onclick="window.location.href='sign_in/sign_up.html?plan=starter'">
+                        Choose Starter
+                    </button>
+                </article>
+                <article class="card price featured reveal">
+                    <div class="price-head">Pro</div>
+                    <div class="price-amt">$15<span>/mo</span></div>
+                    <ul class="feat-list">
+                        <li>Unlimited brand posts</li>
+                        <li>Priority visibility (boost to top of feed)</li>
+                        <li>Unlimited collaborations</li>
+                    </ul>
+                    <button class="cta wfull" onclick="window.location.href='sign_in/sign_up.html?plan=pro'">
+                        Choose Pro
+                    </button>
+
+                </article>
+                <article class="card price reveal">
+                    <div class="price-head">Premium</div>
+                    <div class="price-amt">$35<span>/mo</span></div>
+                    <ul class="feat-list">
+                        <li>All Pro features</li>
+                        <li>Featured spot on homepage</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                    <button class="cta wfull" onclick="window.location.href='sign_in/sign_up.html?plan=premium'">
+                        Choose Premium
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <!-- CTA STRIP -->
+        <section class="cta-strip reveal">
+            <h3>Ready to shape the future with your next partner?</h3>
+            <button class="cta lg">Start Collaborating</button>
+        </section>
+
+        <!-- FOOTER -->
+        <footer id="contact" class="footer">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand">Nexora</div>
+                    <p class="tiny">© <span id="year">2025</span> Nexora. All rights reserved.</p>
+                </div>
+                <nav class="foot-links">
+                    <a href="#features">Home</a>
+                    <a href="./contac_us.html">Contact Us</a>
+                    <a href="./about_us.html">About us</a>
+                </nav>
+                <div class="foot-cta">
+                    <button class="ghost">Support</button>
+                    <button class="cta">Get Started</button>
+                </div>
+            </div>
+            <p class="closing">Nexora — Where brands shape the future, together.</p>
+        </footer>
+    </div>
+
+    <script>
+        /* ---------------------------
+           Quick helpers + theme toggle + video auto-play
+           --------------------------- */
+        (function () {
+            const root = document.getElementById('root');
+            const themeToggle = document.getElementById('themeToggle');
+            const yearEl = document.getElementById('year');
+            const heroVideo = document.getElementById('heroVideo');
+
+
+            // Set current year
+            yearEl.textContent = new Date().getFullYear();
+
+            // Theme setup
+            let mode = localStorage.getItem('nexora-mode') || 'dark';
+            setMode(mode);
+
+            themeToggle.addEventListener('click', () => {
+                mode = mode === 'dark' ? 'light' : 'dark';
+                setMode(mode);
+            });
+
+            function setMode(m) {
+                if (m === 'light') {
+                    root.classList.add('light');
+                    themeToggle.textContent = '☀';
+                    localStorage.setItem('nexora-mode', 'light');
+                } else {
+                    root.classList.remove('light');
+                    themeToggle.textContent = '☾';
+                    localStorage.setItem('nexora-mode', 'dark');
+                }
+            }
+
+            // Auto-load video on interaction
+            let videoLoaded = false;
+            function loadVideoSources() {
+                if (videoLoaded) return;
+                const m = heroVideo.querySelector('source[type="video/mp4"]').src;
+                if (m) {
+                    heroVideo.load();
+                    heroVideo.play();
+                    videoLoaded = true;
+                }
+            }
+
+            function enableAutoLoad() {
+                loadVideoSources();
+                window.removeEventListener('scroll', enableAutoLoad);
+                window.removeEventListener('pointerdown', enableAutoLoad);
+            }
+            window.addEventListener('scroll', enableAutoLoad, { once: true });
+            window.addEventListener('pointerdown', enableAutoLoad, { once: true });
+
+            // Pause video when tab is hidden
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    heroVideo.pause();
+                } else if (videoLoaded) {
+                    heroVideo.play();
+                }
+            });
+
+            // Reveal observer with unobserve for performance
+            const io = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((e) => {
+                        if (e.isIntersecting) {
+                            e.target.classList.add('in-view');
+                            io.unobserve(e.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+            document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+            // Marquee pause
+            const marquee = document.getElementById('marqueeInner');
+            if (marquee) {
+                marquee.addEventListener('mouseenter', () => (marquee.querySelector('.marquee-inner').style.animationPlayState = 'paused'));
+                marquee.addEventListener('mouseleave', () => (marquee.querySelector('.marquee-inner').style.animationPlayState = 'running'));
+            }
+
+            // Utils
+            window.scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            window.cta = () => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
+
+            // External setter for video source
+            window.nexoraSetVideos = function (options) {
+                if (options.poster) heroVideo.poster = options.poster;
+                if (options.mp4) heroVideo.querySelector('source[type="video/mp4"]').src = options.mp4;
+                videoLoaded = false;
+                loadVideoSources();
+            };
+        })();
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdowns = document.querySelectorAll('.dropdown-menu');
+            if (!e.target.closest('.dropdown')) {
+                dropdowns.forEach((menu) => {
+                    menu.style.opacity = '0';
+                    menu.style.visibility = 'hidden';
+                    menu.style.transform = 'translateY(8px)';
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

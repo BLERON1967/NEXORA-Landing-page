@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Chat Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0b0b12, #1f1b2b);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat-section {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .chat-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            background: #141423;
+            border-radius: 0;
+            overflow: hidden;
+        }
+
+        .chat-sidebar {
+            width: 320px;
+            background: linear-gradient(180deg, #1c1830, #2b1f48);
+            padding: 24px;
+            border-right: 1px solid #26263a;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+        }
+
+        .chat-sidebar h3 {
+            font-size: 22px;
+            color: #e8e8f2;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .search-bar {
+            padding: 12px 16px;
+            border-radius: 999px;
+            border: 1px solid #26263a;
+            background: #1c1830;
+            color: #e8e8f2;
+            width: 100%;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #a855f7;
+        }
+
+        .contact-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-group h4 {
+            font-size: 16px;
+            color: #a3a3b2;
+            margin: 12px 0 6px;
+            font-weight: 500;
+        }
+
+        .contact {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #e8e8f2;
+            transition: background 0.3s ease;
+            position: relative;
+        }
+
+        .contact:hover {
+            background: linear-gradient(90deg, #160a22, #46152d);
+        }
+
+        .contact.active {
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            color: white;
+        }
+
+        .contact-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            margin-right: 12px;
+            object-fit: contain;
+        }
+
+        .contact-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .contact-snippet {
+            font-size: 12px;
+            color: #a3a3b2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 160px;
+        }
+
+        .contact-timestamp {
+            font-size: 10px;
+            color: #a3a3b2;
+            position: absolute;
+            right: 12px;
+            top: 12px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 12px;
+            left: 48px;
+            border: 2px solid #1c1830;
+        }
+
+        .status-online {
+            background: #22c55e;
+        }
+
+        .status-offline {
+            background: #6b7280;
+        }
+
+        .unread-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 12px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+        }
+
+        .favorite-star {
+            color: #facc15;
+            font-size: 14px;
+            margin-right: 6px;
+        }
+
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .chat-header {
+            padding: 24px;
+            background: #1f1b2b;
+            border-bottom: 1px solid #26263a;
+        }
+
+        .chat-header h3 {
+            margin: 0 0 6px;
+            font-size: 26px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .chat-header .notice {
+            font-size: 13px;
+            color: #a3a3b2;
+            max-width: 90%;
+        }
+
+        .chat-messages {
+            padding: 24px;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: #141423;
+        }
+
+        .message {
+            padding: 16px 20px;
+            border-radius: 16px;
+            max-width: 70%;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .message.received {
+            background: #2a1f3b;
+            align-self: flex-start;
+            color: #e8e8f2;
+        }
+
+        .message.sent {
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            align-self: flex-end;
+            color: white;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 16px 24px;
+            gap: 12px;
+            border-top: 1px solid #26263a;
+            background: #141423;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 14px 18px;
+            border-radius: 999px;
+            border: 1px solid #26263a;
+            background: #1c1830;
+            color: #e8e8f2;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: #a855f7;
+        }
+
+        .send-btn {
+            padding: 14px 24px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .send-btn:hover {
+            background: linear-gradient(90deg, #9333ea, #db2777);
+        }
+
+        .send-btn:disabled {
+            background: #4b3a6b;
+            cursor: not-allowed;
+        }
+
+        .add-contact-btn {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            border: none;
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .add-contact-btn:hover {
+            background: linear-gradient(90deg, #9333ea, #db2777);
+            transform: scale(1.1);
+        }
+
+        .add-contact-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #1c1830;
+            padding: 24px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content h3 {
+            color: #e8e8f2;
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            border: 1px solid #26263a;
+            background: #141423;
+            color: #e8e8f2;
+            font-size: 14px;
+        }
+
+        .modal-content input:focus {
+            outline: none;
+            border-color: #a855f7;
+        }
+
+        .modal-content select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            border: 1px solid #26263a;
+            background: #141423;
+            color: #e8e8f2;
+            font-size: 14px;
+        }
+
+        .modal-content button {
+            padding: 12px 24px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .modal-content button:hover {
+            background: linear-gradient(90deg, #9333ea, #db2777);
+        }
+
+        .modal-content .close-btn {
+            background: #4b3a6b;
+            margin-left: 12px;
+        }
+
+        .modal-content .close-btn:hover {
+            background: #6b7280;
+        }
+
+        /* Scrollbar styling */
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #1c1830;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #a855f7;
+            border-radius: 4px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .chat-container {
+                flex-direction: column;
+            }
+
+            .chat-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #26263a;
+            }
+
+            .contact {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .contact-snippet {
+                display: none;
+            }
+
+            .add-contact-btn {
+                bottom: 16px;
+                right: 16px;
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-sidebar {
+                padding: 16px;
+            }
+
+            .chat-header h3 {
+                font-size: 22px;
+            }
+
+            .chat-header .notice {
+                font-size: 12px;
+            }
+
+            .message {
+                max-width: 85%;
+                font-size: 14px;
+            }
+
+            .chat-input input {
+                font-size: 13px;
+            }
+
+            .send-btn {
+                padding: 12px 18px;
+                font-size: 14px;
+            }
+
+            .modal-content {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="chat-section">
+        <div class="chat-container">
+            <!-- Sidebar with enhanced contact features -->
+            <aside class="chat-sidebar">
+                <h3>Contacts</h3>
+                <input type="text" class="search-bar" id="search-bar" placeholder="Search contacts..."
+                    aria-label="Search contacts">
+                <div class="contact-group">
+                    <h4>Favorites</h4>
+                    <div class="contact active" data-contact="Nike">
+                        <img src="./Logo_NIKE.svg" class="contact-avatar" alt="Nike logo">
+                        <div class="contact-info">
+                            <span class="contact-name"><span class="favorite-star">★</span>Nike</span>
+                            <span class="contact-snippet">We’d love to discuss...</span>
+                        </div>
+                        <span class="contact-timestamp">2h ago</span>
+                        <span class="status-dot status-online"></span>
+                        <span class="unread-badge">2</span>
+                    </div>
+                </div>
+                <div class="contact-group">
+                    <h4>Fashion</h4>
+                    <div class="contact" data-contact="Gucci">
+                        <img src="https://via.placeholder.com/40?text=Gucci" class="contact-avatar" alt="Gucci logo">
+                        <div class="contact-info">
+                            <span class="contact-name">Gucci</span>
+                            <span class="contact-snippet">Interested in a...</span>
+                        </div>
+                        <span class="contact-timestamp">1d ago</span>
+                        <span class="status-dot status-offline"></span>
+                    </div>
+                    <div class="contact" data-contact="Zara">
+                        <img src="https://via.placeholder.com/40?text=Zara" class="contact-avatar" alt="Zara logo">
+                        <div class="contact-info">
+                            <span class="contact-name">Zara</span>
+                            <span class="contact-snippet">We’re launching...</span>
+                        </div>
+                        <span class="contact-timestamp">3h ago</span>
+                        <span class="status-dot status-online"></span>
+                        <span class="unread-badge">1</span>
+                    </div>
+                </div>
+                <div class="contact-group">
+                    <h4>Sportswear</h4>
+                    <div class="contact" data-contact="Adidas">
+                        <img src="./Adidas_Logo.svg" class="contact-avatar" alt="Adidas logo">
+                        <div class="contact-info">
+                            <span class="contact-name">Adidas</span>
+                            <span class="contact-snippet">Looking for...</span>
+                        </div>
+                        <span class="contact-timestamp">5h ago</span>
+                        <span class="status-dot status-offline"></span>
+                    </div>
+                </div>
+                <button class="add-contact-btn" id="add-contact-btn">+</button>
+            </aside>
+
+            <!-- Main chat area -->
+            <div class="chat-main">
+                <div class="chat-header">
+                    <h3 id="chat-contact">Nike</h3>
+                    <p class="notice">Deals and agreements can be finalized and tracked using external platforms like
+                        email, CRMs, or legal tools. Contact partners directly to proceed!</p>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message received">Hi, we are looking for collaborators for our upcoming campaign.</div>
+                    <div class="message sent">Hello! We’d love to discuss potential partnerships.</div>
+                </div>
+
+                <div class="chat-input">
+                    <input type="text" id="message-input" placeholder="Type your message..."
+                        aria-label="Type your message">
+                    <button class="send-btn" id="send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Contact Modal -->
+        <div class="add-contact-modal" id="add-contact-modal">
+            <div class="modal-content">
+                <h3>Add New Contact</h3>
+                <input type="text" id="new-contact-name" placeholder="Contact Name" aria-label="Contact Name">
+                <input type="text" id="new-contact-avatar" placeholder="Avatar URL (optional)" aria-label="Avatar URL">
+                <select id="new-contact-group" aria-label="Contact Group">
+                    <option value="Favorites">Favorites</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Sportswear">Sportswear</option>
+                </select>
+                <button id="save-contact-btn">Save</button>
+                <button class="close-btn" id="close-modal-btn">Cancel</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contacts = document.querySelectorAll('.contact');
+            const chatHeader = document.getElementById('chat-contact');
+            const chatMessages = document.getElementById('chat-messages');
+            const messageInput = document.getElementById('message-input');
+            const sendBtn = document.getElementById('send-btn');
+            const searchBar = document.getElementById('search-bar');
+            const addContactBtn = document.getElementById('add-contact-btn');
+            const addContactModal = document.getElementById('add-contact-modal');
+            const saveContactBtn = document.getElementById('save-contact-btn');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const newContactName = document.getElementById('new-contact-name');
+            const newContactAvatar = document.getElementById('new-contact-avatar');
+            const newContactGroup = document.getElementById('new-contact-group');
+
+            // Sample message data for each contact
+            const messages = {
+                Nike: [
+                    { type: 'received', text: 'Hi, we are looking for collaborators for our upcoming campaign.', timestamp: '2h ago' },
+                    { type: 'sent', text: 'Hello! We’d love to discuss potential partnerships.', timestamp: '2h ago' }
+                ],
+                Gucci: [
+                    { type: 'received', text: 'Interested in a luxury brand collaboration?', timestamp: '1d ago' },
+                    { type: 'sent', text: 'Absolutely, let’s discuss the details!', timestamp: '1d ago' }
+                ],
+                Zara: [
+                    { type: 'received', text: 'We’re launching a new collection. Want to partner?', timestamp: '3h ago' },
+                    { type: 'sent', text: 'That sounds exciting! Let’s connect.', timestamp: '3h ago' }
+                ],
+                Adidas: [
+                    { type: 'received', text: 'Looking for influencers for our new campaign.', timestamp: '5h ago' },
+                    { type: 'sent', text: 'Count us in! What’s the next step?', timestamp: '5h ago' }
+                ]
+            };
+
+            // Contact metadata
+            const contactData = {
+                Nike: { group: 'Favorites', status: 'online', unread: 2, avatar: './Logo_NIKE.svg', favorite: true },
+                Gucci: { group: 'Fashion', status: 'offline', unread: 0, avatar: 'https://via.placeholder.com/40?text=Gucci', favorite: false },
+                Zara: { group: 'Fashion', status: 'online', unread: 1, avatar: 'https://via.placeholder.com/40?text=Zara', favorite: false },
+                Adidas: { group: 'Sportswear', status: 'offline', unread: 0, avatar: './Adidas_Logo.svg', favorite: false }
+            };
+
+            // Function to render messages
+            function renderMessages(contact) {
+                chatMessages.innerHTML = '';
+                messages[contact].forEach(msg => {
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = `message ${msg.type}`;
+                    messageDiv.textContent = msg.text;
+                    chatMessages.appendChild(messageDiv);
+                });
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Function to update contact list
+            function updateContactList() {
+                const contactGroups = document.querySelectorAll('.contact-group');
+                contactGroups.forEach(group => {
+                    const groupName = group.querySelector('h4').textContent;
+                    const contactsInGroup = Object.keys(contactData).filter(name => contactData[name].group === groupName);
+
+                    // Clear existing contacts in this group (except the group header)
+                    const existingContacts = group.querySelectorAll('.contact');
+                    existingContacts.forEach(contact => contact.remove());
+
+                    // Add contacts for this group
+                    contactsInGroup.forEach(name => {
+                        const contactDiv = document.createElement('div');
+                        contactDiv.className = `contact${name === chatHeader.textContent ? ' active' : ''}`;
+                        contactDiv.dataset.contact = name;
+                        contactDiv.innerHTML = `
+                            <img src="${contactData[name].avatar}" class="contact-avatar" alt="${name} logo">
+                            <div class="contact-info">
+                                <span class="contact-name">${contactData[name].favorite ? '<span class="favorite-star">★</span>' : ''}${name}</span>
+                                <span class="contact-snippet">${messages[name].length > 0 ? messages[name][messages[name].length - 1].text.slice(0, 20) + (messages[name][messages[name].length - 1].text.length > 20 ? '...' : '') : '...'}</span>
+                            </div>
+                            <span class="contact-timestamp">${messages[name].length > 0 ? messages[name][messages[name].length - 1].timestamp : 'Just now'}</span>
+                            <span class="status-dot status-${contactData[name].status}"></span>
+                            ${contactData[name].unread > 0 ? `<span class="unread-badge">${contactData[name].unread}</span>` : ''}
+                        `;
+                        group.appendChild(contactDiv);
+                        contactDiv.addEventListener('click', () => {
+                            document.querySelectorAll('.contact').forEach(c => c.classList.remove('active'));
+                            contactDiv.classList.add('active');
+                            chatHeader.textContent = name;
+                            renderMessages(name);
+                            contactData[name].unread = 0;
+                            const badge = contactDiv.querySelector('.unread-badge');
+                            if (badge) badge.style.display = 'none';
+                        });
+                    });
+                });
+            }
+
+            // Function to update contact list based on search
+            function filterContacts(query) {
+                const contactElements = document.querySelectorAll('.contact');
+                contactElements.forEach(contact => {
+                    const contactName = contact.dataset.contact.toLowerCase();
+                    const group = contact.parentElement.querySelector('h4').textContent.toLowerCase();
+                    contact.parentElement.style.display = contactName.includes(query.toLowerCase()) || group.includes(query.toLowerCase()) ? '' : 'none';
+                });
+            }
+
+            // Switch contact
+            contacts.forEach(contact => {
+                contact.addEventListener('click', () => {
+                    contacts.forEach(c => c.classList.remove('active'));
+                    contact.classList.add('active');
+                    const selectedContact = contact.dataset.contact;
+                    chatHeader.textContent = selectedContact;
+                    renderMessages(selectedContact);
+                    contactData[selectedContact].unread = 0;
+                    const badge = contact.querySelector('.unread-badge');
+                    if (badge) badge.style.display = 'none';
+                });
+            });
+
+            // Search functionality
+            searchBar.addEventListener('input', () => {
+                filterContacts(searchBar.value);
+            });
+
+            // Send message
+            function sendMessage() {
+                const messageText = messageInput.value.trim();
+                if (!messageText) return;
+
+                const activeContact = document.querySelector('.contact.active').dataset.contact;
+                const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                messages[activeContact].push({ type: 'sent', text: messageText, timestamp });
+
+                // Update snippet and timestamp in contact list
+                const contactElement = document.querySelector(`.contact[data-contact="${activeContact}"]`);
+                contactElement.querySelector('.contact-snippet').textContent = messageText.slice(0, 20) + (messageText.length > 20 ? '...' : '');
+                contactElement.querySelector('.contact-timestamp').textContent = timestamp;
+
+                renderMessages(activeContact);
+                messageInput.value = '';
+                sendBtn.disabled = true;
+            }
+
+            // Enable/disable send button based on input
+            messageInput.addEventListener('input', () => {
+                sendBtn.disabled = !messageInput.value.trim();
+            });
+
+            // Send message on button click
+            sendBtn.addEventListener('click', sendMessage);
+
+            // Send message on Enter key
+            messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Add contact functionality
+            addContactBtn.addEventListener('click', () => {
+                addContactModal.style.display = 'flex';
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                addContactModal.style.display = 'none';
+                newContactName.value = '';
+                newContactAvatar.value = '';
+                newContactGroup.value = 'Favorites';
+            });
+
+            saveContactBtn.addEventListener('click', () => {
+                const name = newContactName.value.trim();
+                const avatar = newContactAvatar.value.trim() || `https://via.placeholder.com/40?text=${name}`;
+                const group = newContactGroup.value;
+
+                if (name && !contactData[name]) {
+                    contactData[name] = {
+                        group,
+                        status: 'offline',
+                        unread: 0,
+                        avatar,
+                        favorite: group === 'Favorites'
+                    };
+                    messages[name] = [];
+                    updateContactList();
+                    addContactModal.style.display = 'none';
+                    newContactName.value = '';
+                    newContactAvatar.value = '';
+                    newContactGroup.value = 'Favorites';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
